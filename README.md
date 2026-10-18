@@ -15,3 +15,7 @@ the measured results, and `docs/LOG.md` for the running log.
 
 `src/ingest_runs.py` turns an X3D export-suite run and the physics-stress metrics into `x3dprov` chains, and `audit()` checks a chain against the files it came from. Plan and caveats: `docs/INTEGRATION-SUITE-PHYSICS.md`; a run over the local data: `runs/suite-physics-2026-10-17/`; tests: `tests/` (needs lxml).
 
+## Trace runs as evidence
+
+`src/stamp_run.py TRACE SCENE` stamps a trace-pipeline run (an `x3d-trace/1` file and the X3D scene built from it) with one `x3dprov` chain; `stamp_run.py audit` checks it against the files: the synthetic flag, the claimed numbers, the scene bytes and, for BigQuery, the spend ledger. Plain-language page: `docs/TRACE-PROVENANCE.md`; where it stands: `docs/TRACE-PROV-STATUS.md`; tests: `tests/test_ingest_trace.py`.
+
